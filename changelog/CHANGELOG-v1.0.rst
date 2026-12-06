@@ -17,6 +17,7 @@ Major Changes
 
 Minor Changes
 -------------
+* Add files/iocage-zfs.fact
 * Add requirements.yml
 * Update README.md
 * Update .ansible-lint
