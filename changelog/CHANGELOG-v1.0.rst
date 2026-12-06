@@ -5,6 +5,20 @@ vbotka.freebsd_iocage 1.0 Release Notes
 .. contents:: Topics
 
 
+1.4.0
+
+Release Summary
+---------------
+Ansible 2.22 upgrade.
+
+Major Changes
+-------------
+* Supported FreeBSD versions: 14.5 and 15.1
+
+Minor Changes
+-------------
+
+
 1.3.0
 
 Release Summary
