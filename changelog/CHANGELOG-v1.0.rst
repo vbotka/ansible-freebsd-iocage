@@ -26,7 +26,9 @@ Minor Changes
 Breaking Changes / Porting Guide
 --------------------------------
 * Script files/iocage.fact renamed to files/iocage-default.fact
-* The tasks facts.yml copy any script to /etc/ansible/facts.d/iocage.fact
+* The variable freebsd_iocage_facts_scripts changed from list to dict.
+* The tasks facts.yml iterates freebsd_iocage_facts_scripts|dict2items
+* By default, copy iocage-default.fact to  iocage-default.fact
 
 
 1.3.0
