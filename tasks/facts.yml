@@ -11,7 +11,7 @@
 - name: "Facts: copy scipts to /etc/ansible/facts.d"
   ansible.builtin.copy:
     src: "{{ item }}"
-    dest: /etc/ansible/facts.d
+    dest: /etc/ansible/facts.d/iocage.fact
     owner: root
     group: wheel
     mode: '0755'

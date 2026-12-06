@@ -22,6 +22,10 @@ Minor Changes
 * Update .ansible-lint
 * Remove .ansible-lint.local and .travis.yml
 
+Breaking Changes / Porting Guide
+--------------------------------
+* Script files/iocage.fact renamed to files/iocage-default.fact
+* The tasks facts.yml copy any script to /etc/ansible/facts.d/iocage.fact
 
 
 1.3.0
