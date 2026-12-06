@@ -3,33 +3,28 @@
 [![license](https://img.shields.io/badge/license-BSD-red.svg)](https://www.freebsd.org/doc/en/articles/bsdl-gpl/article.html)
 [![GitHub tag](https://img.shields.io/github/v/tag/vbotka/ansible-freebsd-iocage)](https://github.com/vbotka/ansible-freebsd-iocage/tags)
 
-This role is included in the collection [vbotka.freebsd](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/) as [vbotka.freebsd.iocage](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/role/iocage)
+This role is included in the collection [vbotka.freebsd](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/) as [vbotka.freebsd.iocage](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/role/iocage/).
 
 [Ansible role.](https://galaxy.ansible.com/ui/standalone/roles/vbotka/freebsd_iocage/) FreeBSD. Install, configure, and run iocage.
 
-Feel free to [share your feedback and report issues](https://github.com/vbotka/ansible-freebsd-iocage/issues).
-
-[Contributions are welcome](https://github.com/firstcontributions/first-contributions).
-
 By default, the role:
 
-* install *iocage*
-* test sanity
-* enable the *iocage* service
+* installs *iocage*
+* tests sanity
+* enables the *iocage* service
 
 Optionally, the role:
 
-* activate *iocage*
-* configure *sysctl* and *iocage* defaults
-* configure *rc.conf* and start/restart/stop/disable the *iocage* service
-* copy files or mount a dataset in a jail
-* create variables *iocage_list_jails, bases, basejails,* and *templates*
-* run lists of *iocage* commands
-* clean files in a stopped jail
+* activates *iocage*
+* configures *sysctl* and *iocage* defaults
+* configures *rc.conf* and starts/restarts/stops/disables the *iocage* service
+* copies files or mounts a dataset in a jail
+* creates the variables *iocage_list_jails*, *iocage_list_bases*, *iocage_list_basejails*, and *iocage_list_templates*
+* runs lists of *iocage* commands
+* cleans files in a stopped jail
 
-It is necessary to take a look at the *tasks/\** to understand the
-functionality. Then, fit the variables to your needs and enable the
-functionality depending on your scenario.
+Take a look at *tasks/\** to understand the functionality. Then, adjust the
+variables to your needs and enable the functionality depending on your scenario.
 
 
 ## Requirements
@@ -44,81 +39,80 @@ functionality depending on your scenario.
 ### Recommended roles
 
 * [vbotka.freebsd_postinstall](https://galaxy.ansible.com/ui/standalone/roles/vbotka/freebsd_postinstall/)
-  to configure sysctl.conf, loader.conf, fstab, ZFS ...
+  to configure *sysctl.conf*, *loader.conf*, *fstab*, ZFS, etc.
 
 * [vbotka.freebsd_network](https://galaxy.ansible.com/ui/standalone/roles/vbotka/freebsd_network/)
-  to configure network.
+  to configure the network.
 
 
 ### Packages
 
 Controller:
 
-* [jc](https://pypi.org/project/jc/) Converts the output of popular command-line tools and
-  file-types to JSON. Required by
-  [community.general.jc](https://docs.ansible.com/ansible/latest/collections/community/general/jc_filter.html)
+* [jc](https://pypi.org/project/jc/) — Converts the output of popular command-line tools and
+  file types to JSON. Required by
+  [community.general.jc](https://docs.ansible.com/ansible/latest/collections/community/general/jc_filter.html).
 
 Remote hosts:
 
-* FreeBSD package or port *sysutils/iocage*. If missing, the package, or
-  port will be installed by this role.
+* FreeBSD package or port *sysutils/iocage*. If missing, the package or port
+  will be installed by this role.
 
 
 ## Variables
 
-See the defaults and examples in vars.
+See the defaults and examples in *vars/*.
 
-* By default, the activation of *iocage* is disabled. Fit the ZFS pool
-  to your needs
+* By default, the activation of *iocage* is disabled. Adjust the ZFS pool to
+  your needs:
 
 ```yaml
 freebsd_iocage_pool: zroot
 freebsd_iocage_mount: /zroot/iocage
 ```
 
-and enable the activation of *iocage*
+and enable the activation of *iocage*:
 
 ```yaml
 freebsd_iocage_activate: true
 ```
 
-* By default, sanity doesn't test the activation of *iocage*. You
-  might want to enable it if you've already activated *iocage*
+* By default, sanity doesn't test the activation of *iocage*. You might want to
+  enable it if you've already activated *iocage*:
 
 ```yaml
 freebsd_iocage_sanity_zfs_pool_active: true
 ```
 
-* Optionally, update *defaults.json* if you've already activated
-  *iocage*. For example,
+* Optionally, update *defaults.json* if you've already activated *iocage*. For
+  example:
 
 ```yaml
 freebsd_iocage_defaults_update:
   allow_mount: 1
 ```
 
-* By default, the *iocage* service is enabled, but not started because
-  the command */usr/local/etc/rc.d/iocage start* is not
-  idempotent. This means, the role will always report *changed* when
-  you enable *freebsd_iocage_start*
+* By default, the *iocage* service is enabled, but not started because the
+  command */usr/local/etc/rc.d/iocage start* is not idempotent. This means the
+  role will always report *changed* when you enable *freebsd_iocage_start*:
 
 ```yaml
 freebsd_iocage_enable: true
 freebsd_iocage_start: true
 ```
 
-* The other *iocage* service actions (restart and stop) are also not
-  idempotent and are disabled by default
-  
+* The other *iocage* service actions (restart and stop) are also not idempotent
+  and are disabled by default:
+
 ```yaml
 freebsd_iocage_restart: false
 freebsd_iocage_stop: false
 ```
 
-* By default, the sanity is testing the *iocage* service actions are
-  mutually exclusive. The first enabled action in the order (start,
-  restart, stop) is taken if you bypass this test (see tasks/rcconf.yml)
-	
+* By default, the sanity check tests that the *iocage* service actions are
+  mutually exclusive. The first enabled action in the order (start, restart,
+  stop) is taken if you bypass this test (see *tasks/rcconf.yml*):
+
 ```yaml
 freebsd_iocage_sanity_service: true
 ```
@@ -126,7 +120,7 @@ freebsd_iocage_sanity_service: true
 
 ## Workflow
 
-1) Change shell on the remote host to /bin/sh if necessary
+1) Change the shell on the remote host to */bin/sh* if necessary:
 
 ```bash
 shell> ansible host -e 'ansible_shell_type=csh' \
@@ -143,17 +137,17 @@ shell> ansible-galaxy role install vbotka.freebsd_postinstall
 shell> ansible-galaxy role install vbotka.freebsd_network
 ```
 
-Install or update the collections if necessary
+Install or update the collections if necessary:
 
 ```bash
 shell> ansible-galaxy collection install ansible.posix
 shell> ansible-galaxy collection install community.general
 ```
 
-3) Fit variables to your needs.
+3) Adjust the variables to your needs.
 
 
-4) Create playbook and inventory
+4) Create the playbook and inventory:
 
 ```bash
 shell> cat iocage.yml
@@ -175,62 +169,62 @@ ansible_python_interpreter=/usr/local/bin/python3.11
 ansible_perl_interpreter=/usr/local/bin/perl
 ```
 
-5) Install and configure the iocage host
+5) Install and configure the iocage host.
 
-Add `-e freebsd_iocage_debug=true` to see details in the below
-commands. Some tasks (clean, stat) provide additional details when you
-set `-e freebsd_iocage_debug2=true`.
+Add `-e freebsd_iocage_debug=true` to see details in the commands below. Some
+tasks (clean, stat) provide additional details when you set `-e
+freebsd_iocage_debug2=true`.
 
-Check syntax of the play
+Check the syntax of the play:
 
 ```bash
 shell> ansible-playbook iocage.yml --syntax-check
 ```
 
-Display variables
+Display variables:
 
 ```bash
 shell> ansible-playbook iocage.yml -t freebsd_iocage_debug -e freebsd_iocage_debug=true
 ```
 
-Dry-run the package installation
+Dry-run the package installation:
 
 ```bash
 shell> ansible-playbook iocage.yml -t freebsd_iocage_pkg -e freebsd_iocage_install=true -CD
 ```
 
-Install packages
+Install packages:
 
 ```bash
 shell> ansible-playbook iocage.yml -t freebsd_iocage_pkg -e freebsd_iocage_install=true
 ```
 
-Optionally, activate iocage
+Optionally, activate iocage:
 
 ```bash
 shell> ansible-playbook iocage.yml -t freebsd_iocage_activate -e freebsd_iocage_activate=true
 ```
 
-Run sanity tests
+Run sanity tests:
 
 ```bash
 shell> ansible-playbook iocage.yml -t freebsd_iocage_sanity
 ```
 
-Optionally, configure iocage defaults
+Optionally, configure iocage defaults:
 
 ```bash
 shell> ansible-playbook iocage.yml -t freebsd_iocage_conf
 ```
 
-Dry-run the play and display the potential differences
+Dry-run the play and display the potential differences:
 
 ```bash
 shell> ansible-playbook iocage.yml -CD
 ```
 
-Run the playbook. The role is idempotent. If you're sure the
-configuration is correct you can run the complete play
+Run the playbook. The role is idempotent. If you're sure the configuration is
+correct, you can run the complete play:
 
 ```bash
 shell> ansible-playbook iocage.yml
@@ -239,8 +233,8 @@ shell> ansible-playbook iocage.yml
 
 ### Activation and the iocage dataset
 
-The command *iocage activate* doesn't create the *iocage* dataset. Run,
-for example, the command *iocage list* to create the dataset
+The command *iocage activate* doesn't create the *iocage* dataset. Run, for
+example, the command *iocage list* to create the dataset:
 
 ```console
 [root@host /home/admin]# iocage list
@@ -258,7 +252,7 @@ Default configuration missing, creating one
 +-----+------+-------+---------+-----+
 ```
 
-Then, you can test the activated pool *iocage*
+Then, you can test the activated pool *iocage*:
 
 ```console
 shell> ansible-playbook iocage.yml -t freebsd_iocage_sanity \
@@ -270,38 +264,36 @@ host: ok=17   changed=0    unreachable=0    failed=0    skipped=9    rescued=0  
 
 ### Start iocage
 
-By default, the *iocage* service is enabled, but not started because
-the command */usr/local/etc/rc.d/iocage start* is not idempotent. Keep
-this default and start the service by extra vars
+By default, the *iocage* service is enabled, but not started because the command
+*/usr/local/etc/rc.d/iocage start* is not idempotent. Keep this default and
+start the service via extra vars:
 
 ```bash
 shell> ansible-playbook iocage.yml -e freebsd_iocage_start=true
 ```
 
-The role will fail if any service action (start, restart, or stop) is
-active and the service is disabled. You can selectively enable and
-start the service
+The role will fail if any service action (start, restart, or stop) is active and
+the service is disabled. You can selectively enable and start the service:
 
 ```bash
 shell> ansible-playbook iocage.yml -t freebsd_iocage_rcconf \
                                    -e freebsd_iocage_start=true \
-								   -e freebsd_iocage_enable=true
+                                   -e freebsd_iocage_enable=true
 ```
 
 
 ### Restart iocage
 
-* For example, enable *freebsd_iocage_restart* if you update *rc.conf*
-  
+For example, enable *freebsd_iocage_restart* if you update *rc.conf*:
+
 ```bash
 shell> ansible-playbook iocage.yml -t freebsd_iocage_rcconf \
                                    -e freebsd_iocage_restart=true
 ```
 
-, or *defaults.json*
+Or if you update *defaults.json*:
 
 ```bash
-
 shell> ansible-playbook iocage.yml -t freebsd_iocage_rcconf,freebsd_iocage_conf \
                                    -e freebsd_iocage_restart=true
 ```
@@ -309,26 +301,26 @@ shell> ansible-playbook iocage.yml -t freebsd_iocage_rcconf,freebsd_iocage_conf 
 
 ### Disable iocage
 
-* Stop the service first if you want to disable it
+Stop the service first if you want to disable it:
 
 ```bash
 shell> ansible-playbook iocage.yml -t freebsd_iocage_rcconf \
                                    -e freebsd_iocage_stop=true \
-								   -e freebsd_iocage_enable=false
+                                   -e freebsd_iocage_enable=false
 ```
 
 
 ## Runner
 
-By default, the *runner* and *stat* tasks are disabled. If you want to
-use them set
+By default, the *runner* and *stat* tasks are disabled. If you want to use them,
+set:
 
 ```yaml
 freebsd_iocage_runner: true
 freebsd_iocage_stat: true
 ```
 
-See *vars/runner.yml.sample* how to configure *runner*. For example,
+See *vars/runner.yml.sample* for how to configure *runner*. For example:
 
 ```yaml
 freebsd_iocage_runner_cmd:
@@ -343,16 +335,16 @@ freebsd_iocage_runner_cmd:
     - cmd: iocage set ip4_addr="em0|10.1.0.121/24" test_121
 ```
 
-Run selected commands
+Run selected commands:
 
 ```bash
 shell> ansible-playbook iocage.yml -t freebsd_iocage_stat,freebsd_iocage_runner \
                                    -e freebsd_iocage_stat=true \
                                    -e freebsd_iocage_runner=true \
-       -e freebsd_iocage_runner_exec='fetch_141R,create_141R_121,net_121'
+                                   -e freebsd_iocage_runner_exec='fetch_141R,create_141R_121,net_121'
 ```
 
-List jails on the remote host
+List jails on the remote host:
 
 ```bash
 shell> iocage list -l
@@ -366,14 +358,13 @@ shell> iocage list -l
 
 ### Idempotent commands
 
-The idempotency of the commands depends on the attributes *creates*,
-*removes*, *when*. For example, the commands *fetch_134R* and
-*create_134R_101* are idempotent. The commands in the list *vnet_101*
-are not idempotent
+The idempotency of the commands depends on the attributes *creates*, *removes*,
+and *when*. For example, the commands *fetch_134R* and *create_134R_101* are
+idempotent. The commands in the list *vnet_101* are not idempotent.
 
 * Fetch 13.4-RELEASE if *releases/13.4-RELEASE* isn't already created.
 * Create jail test_101 if *jails/test_101* isn't already created.
-* Configure VNET in test_101
+* Configure VNET in test_101.
 
 ```yaml
 freebsd_iocage_runner_cmd:
@@ -389,12 +380,10 @@ freebsd_iocage_runner_cmd:
     - cmd: iocage set ip4_addr="vnet0|10.1.0.101/24" test_101
 ```
 
-Run the tasks *freebsd_iocage_stat* and create the variables
-*iocage_list_\** if you want to use them in the dictionary
-*freebsd_iocage_runner_cmd*. For example,
+Run the *freebsd_iocage_stat* tasks to create the *iocage_list_\** variables if
+you want to use them in the dictionary *freebsd_iocage_runner_cmd*. For example:
 
-
-* Start jail test_101 if not already started
+* Start jail test_101 if not already started:
 
 ```yaml
   start_101:
@@ -402,21 +391,23 @@ Run the tasks *freebsd_iocage_stat* and create the variables
       when: "{{ iocage_list_jails.test_101.state != 'up' }}"
 ```
 
-Run the tasks *freebsd_iocage_stat* if the dictionary
-*iocage_list_jails* is needed. Then, this play is idempotent
+If the dictionary *iocage_list_jails* is needed, include the
+*freebsd_iocage_stat* tasks. Then, this play is idempotent:
 
 ```bash
 shell> ansible-playbook iocage.yml -t freebsd_iocage_stat,freebsd_iocage_runner \
+                                   -e freebsd_iocage_stat=true \
+                                   -e freebsd_iocage_runner=true \
                                    -e freebsd_iocage_runner_exec=start_101
 ```
 
-Note that matching options *creates* and *removes* will be reported as
-*ok* while false evaluations of *when* will be *skipped*.
+Note that matching *creates* and *removes* options will be reported as *ok*,
+while false evaluations of *when* will be *skipped*.
 
 ### failed_rc
 
-Some commands return rc=1 when repeated. Use the attribute *failed_rc*
-to avoid the command failing when running repeatedly. For example,
+Some commands return rc=1 when repeated. Use the attribute *failed_rc* to avoid
+the command failing when running repeatedly. For example:
 
 ```yaml
 freebsd_iocage_runner_cmd:
@@ -428,33 +419,33 @@ freebsd_iocage_runner_cmd:
 
 ## Data
 
-By default, the *data* tasks are disabled. If you want to copy files
-or mount a dataset in a jails set
+By default, the *data* tasks are disabled. If you want to copy files or mount a
+dataset in a jail, set:
 
 ```yaml
 freebsd_iocage_data: true
 ```
 
-This will either copy files into a jail directory or into a dataset
-that will be mounted in a jail.
+This will either copy files into a jail directory or into a dataset that will be
+mounted in a jail.
 
 ### ZFS dataset for mounting in a jail
 
-If you want to create a dataset for mounting in a jail set
+If you want to create a dataset for mounting in a jail, set:
 
 ```yaml
 freebsd_iocage_data_mount_enable: true
 ```
 
-and declare the root for the datasets and the mountpoint. For example,
+and declare the root for the datasets and the mountpoint. For example:
 
 ```yaml
 freebsd_iocage_data_root: "{{ freebsd_iocage_pool }}/iocage-data"
 freebsd_iocage_data_mount: "{{ freebsd_iocage_pool_mount }}/iocage-data"
 ```
 
-Then, mount the datasets in already created jails by the *runner*
-command. For example,
+Then, mount the datasets in already created jails using the *runner*
+command. For example:
 
 ```yaml
 freebsd_iocage_runner_cmd:
@@ -468,14 +459,13 @@ freebsd_iocage_runner_cmd:
 
 ### Directory in a jail
 
-If you want to copy files into a directory in an already created jails
-set
+If you want to copy files into a directory in an already created jail, set:
 
 ```yaml
 freebsd_iocage_data_mount_enable: false
 ```
 
-and declare the directory. For example,
+and declare the directory. For example:
 
 ```yaml
 freebsd_iocage_data_dir: mnt
@@ -483,8 +473,7 @@ freebsd_iocage_data_dir: mnt
 
 ### Copy files to data
 
-Populate the datasets with files you want to use in jails. For
-example,
+Populate the datasets with files you want to use in jails. For example:
 
 ```yaml
 freebsd_iocage_data_jails:
@@ -502,10 +491,9 @@ freebsd_iocage_data_jails:
         mode: '0770'
 ```
 
-For your convenience, the script is distributed in the role
-*files/firstboot.sh*. Fit the script to your needs. Copy the files
-into a directory or a dataset depending on
-*freebsd_iocage_data_mount*.  See *tasks/data.yml*
+For your convenience, a sample script is distributed at *files/firstboot.sh* in
+the role. Adjust the script to your needs. Copy the files into a directory or a
+dataset depending on *freebsd_iocage_data_mount_enable*. See *tasks/data.yml*:
 
 ```yaml
 - name: "Data: Copy files to data."
@@ -526,8 +514,8 @@ Set the variables *freebsd_iocage_data_\** to your needs. See
 ## Ansible lint
 
 Use the configuration file *.ansible-lint.local* when running
-*ansible-lint*. Some rules might be disabled and some warnings might
-be ignored. See the notes in the configuration file.
+*ansible-lint*. Some rules might be disabled and some warnings might be
+ignored. See the notes in the configuration file.
 
 ```bash
 shell> ansible-lint -c .ansible-lint.local
@@ -536,9 +524,9 @@ shell> ansible-lint -c .ansible-lint.local
 
 ## References
 
-- [FreeBSD handbook: Jails](https://docs.freebsd.org/en/books/handbook/jails/)
-- [iocage - documentation](https://iocage.readthedocs.io/en/latest/)
-- [GitHub: iocage](https://github.com/iocage/iocage)
+* [FreeBSD Handbook: Jails](https://docs.freebsd.org/en/books/handbook/jails/)
+* [iocage - documentation](https://iocage.readthedocs.io/en/latest/)
+* [GitHub: iocage](https://github.com/iocage/iocage)
 
 
 ## License

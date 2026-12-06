@@ -17,6 +17,11 @@ Major Changes
 
 Minor Changes
 -------------
+* Add requirements.yml
+* Update README.md
+* Update .ansible-lint
+* Remove .ansible-lint.local and .travis.yml
+
 
 
 1.3.0
