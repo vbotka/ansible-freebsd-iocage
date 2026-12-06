@@ -1,4 +1,24 @@
 #!/usr/bin/env python3
+
+"""Generate a JSON inventory of FreeBSD iocage jails on the active pool.
+
+Discovers the active iocage ZFS pool via the org.freebsd.ioc:active
+property (falling back to 'iocage get -p'), queries ZFS for jail
+datasets under <pool>/iocage/jails (and optionally templates), merges
+local/received org.freebsd.ioc:* properties with each jail's
+config.json, and resolves running state and JID via 'jls --libxo=json'.
+
+Outputs a JSON object keyed by jail name containing summary fields
+(jid, boot, state, type, release, ip4, ip6, template, basejail) and the
+full merged iocage_properties dictionary.
+
+Options:
+    --pretty             Pretty-print the JSON output.
+    --include-templates  Include templates in <pool>/iocage/templates.
+"""
+
+from __future__ import annotations
+
 from __future__ import annotations
 
 import argparse
