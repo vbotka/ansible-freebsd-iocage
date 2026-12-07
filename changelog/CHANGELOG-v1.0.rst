@@ -9,6 +9,7 @@ vbotka.freebsd_iocage 1.0 Release Notes
 
 Release Summary
 ---------------
+Update files/iocage-\*.fact scripts for Ansible custom facts.
 
 Major Changes
 -------------
