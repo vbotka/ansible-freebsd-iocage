@@ -16,6 +16,10 @@ Major Changes
 Minor Changes
 -------------
 
+Bugfixes
+--------
+* Fix duplicate import in files/iocage-zfs.fact
+
 
 1.4.0
 
