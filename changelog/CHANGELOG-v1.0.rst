@@ -5,6 +5,18 @@ vbotka.freebsd_iocage 1.0 Release Notes
 .. contents:: Topics
 
 
+1.4.1
+
+Release Summary
+---------------
+
+Major Changes
+-------------
+
+Minor Changes
+-------------
+
+
 1.4.0
 
 Release Summary
